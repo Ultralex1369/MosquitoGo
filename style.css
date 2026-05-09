@@ -1,0 +1,104 @@
+body{
+font-family:Arial;
+background:#0f0f0f;
+color:white;
+text-align:center;
+}
+
+button{
+padding:12px 18px;
+margin:8px;
+font-size:18px;
+border-radius:8px;
+border:none;
+background:#3c8cff;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#2b6fd4;
+}
+
+.mosquito{
+background:#1c1c1c;
+padding:15px;
+margin:10px auto;
+border-radius:12px;
+width:220px;
+box-shadow:0 0 10px rgba(0,0,0,0.5);
+}
+
+input{
+padding:10px;
+font-size:16px;
+margin:10px;
+border-radius:6px;
+border:none;
+}
+
+.dexGrid{
+display:grid;
+grid-template-columns:repeat(2, 1fr);
+gap:10px;
+padding:10px;
+max-width:500px;
+margin:auto;
+}
+
+.dexCard{
+background:#1c1c1c;
+padding:12px;
+border-radius:12px;
+font-size:14px;
+}
+
+.dexCard span{
+opacity:0.7;
+font-size:12px;
+}
+
+.locked{
+opacity:0.4;
+border:1px dashed gray;
+}
+
+.common{ border:2px solid gray; }
+.rare{ border:2px solid #3c8cff; }
+.epic{ border:2px solid #b84cff; }
+.legendary{ border:2px solid gold; }
+
+.discover{
+font-size:22px;
+margin-top:40px;
+animation: pulse 0.8s infinite;
+}
+
+@keyframes pulse{
+0%{opacity:0.4;}
+50%{opacity:1;}
+100%{opacity:0.4;}
+}
+
+.mosquitoCard{
+background:#1c1c1c;
+padding:18px;
+margin:20px auto;
+border-radius:16px;
+width:250px;
+box-shadow:0 0 12px rgba(0,0,0,0.5);
+}
+
+.common{ border:2px solid gray; }
+.rare{ border:2px solid #3c8cff; }
+.epic{ border:2px solid #b84cff; }
+.legendary{ border:2px solid gold; }
+
+@keyframes pop{
+0%{transform:scale(0.8); opacity:0;}
+100%{transform:scale(1); opacity:1;}
+}
+
+.mosquitoCard{
+animation:pop 0.3s ease-out;
+}
