@@ -150,7 +150,7 @@ document.getElementById("gameArea").innerHTML = `
 
 }
 
-function submitCode(){
+function submitCode(){ 
 
 let code = document.getElementById("codeInput").value;
 
@@ -170,7 +170,7 @@ document.getElementById("gameArea").innerHTML =
 
 }
 
-function startScanner(){
+function startScanner(){ //qr code scanner
 
 document.getElementById("gameArea").innerHTML = `
 <h2>📷 Scan Mosquito QR</h2>
@@ -205,7 +205,7 @@ document.getElementById("gameArea").innerHTML =
 
 }
 
-function unlockMosquito(id){
+function unlockMosquito(id){ 
 
 let m = mosquitos[id];
 
