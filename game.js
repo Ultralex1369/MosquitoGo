@@ -16,8 +16,8 @@ let mosquitos = {
 "013":{name:"Stinky Mosquito",code:"4444",rarity:"Common",desc:"You smell it before you see it."},
 "014":{name:"Golden Mosquito",code:"7777",rarity:"Legendary",desc:"Extremely rare shiny mosquito."},
 "015":{name:"Quantum Mosquito",code:"3141",rarity:"Legendary",desc:"Exists in multiple places at once."},
-"016":{name:"Irithan Mosquito",code:"2031059",rarity:"Legendary",desc:"Slaps ahhh and gay af."},
-"017":{name:"Logan Mosquito",code:"0987",rarity:"Legendary",desc:"Idk its Logan."},
+"016":{name:"Oversized Mosquito",code:"5461",rarity:"Rare",desc:"VERY LARGE"},
+"017":{name:"Rent-A-Mosquito",code:"4560",rarity:"Epic",desc:"Only 100,000,000 dollars per mosquito"},
 "018":{name:"Wind Mosquito",code:"4821",rarity:"Common",desc:"Moves faster than it bites."},
 "019":{name:"Mud Mosquito",code:"7390",rarity:"Common",desc:"Always dirty, never clean."},
 
@@ -53,14 +53,14 @@ let mosquitos = {
 "047":{name:"Steel Mosquito",code:"4109",rarity:"Epic",desc:"Armor plated swarm unit."},
 "048":{name:"Echo Mosquito",code:"5567",rarity:"Rare",desc:"You hear it before it arrives."},
 "049":{name:"Warp Mosquito",code:"8840",rarity:"Epic",desc:"Teleports between bites."},
-"050":{name:"Core Mosquito",code:"7318",rarity:"Legendary",desc:"Center of the swarm."},
+"050":{name:"Good Boy Mosquito",code:"7318",rarity:"Legendary",desc:"He's such a good boy!"},
 
 "051":{name:"Pixel Mosquito",code:"1006",rarity:"Common",desc:"Looks low resolution."},
 "052":{name:"Venom King Mosquito",code:"9631",rarity:"Legendary",desc:"Ruler of toxic swarm."},
 "053":{name:"Night Mosquito",code:"2705",rarity:"Rare",desc:"Only appears in darkness."},
 "054":{name:"Solar Mosquito",code:"6128",rarity:"Rare",desc:"Burns brighter than sun."},
 "055":{name:"Rust Mosquito",code:"4482",rarity:"Common",desc:"Old and broken swarm unit."},
-"056":{name:"Blade Mosquito",code:"8193",rarity:"Epic",desc:"Sharp movement attacks."},
+"056":{name:"Asian Mosquito",code:"8193",rarity:"Rare",desc:""},
 "057":{name:"Signal Mosquito",code:"2309",rarity:"Rare",desc:"Interferes with electronics."},
 "058":{name:"Void Mosquito",code:"9004",rarity:"Legendary",desc:"Exists outside detection."},
 "059":{name:"Toxic Queen Mosquito",code:"6650",rarity:"Legendary",desc:"Controls poison swarm."},
@@ -108,9 +108,23 @@ let mosquitos = {
 "097":{name:"Chaos Mosquito",code:"4839",rarity:"Epic",desc:"Unpredictable behavior."},
 "098":{name:"Order Mosquito",code:"5502",rarity:"Epic",desc:"Perfect structured movement."},
 "099":{name:"Prototype Mosquito",code:"3107",rarity:"Rare",desc:"Early experimental model."},
-"100":{name:"Final Mosquito",code:"9999",rarity:"Legendary",desc:"The last and strongest of all."}
+"100":{name:"Final Mosquito",code:"9999",rarity:"Legendary",desc:"The last and strongest of all."},
 
+//personalized mosquitos
+
+"101":{name:"Mother's Day Mosquito",code:"051026",rarity:"Legendary",desc:"Happy Mothers Day!!! ❤️", secret:true},
+"102":{name:"L'amoure Mosquito",code:"020413",rarity:"Beautiful",desc:"I love you soooo much L'amoure! ❤️", secret:true},
+"103":{name:"Irithan Mosquito",code:"2031059",rarity:"Legendary",desc:"You found the creator of the mosquito", secret:true},
+"104":{name:"Logan Mosquito",code:"0987",rarity:"Legendary",desc:"Idk its Logan.", secret:true},
+"105":{name:"Alex Mosquito",code:"Ultralex1369",rarity:"Epic",desc:"If you find me tell me!", secret:true},
+"106":{name:"The Maker",code:"THEMAKER",rarity:"God",desc:"HOW DID YOU FIND THE MAKER OF THE GAME...", secret:true},
+"107":{name:"Mosquito Mosquito",code:"MOSQUITO",rarity:"God",desc:"The double mosquito", secret:true},
 };
+
+if(!localStorage.getItem("mosquitoGameStarted")){
+    localStorage.setItem("mosquitoGameStarted", "true");
+    localStorage.setItem("mosquitoes", JSON.stringify({}));
+}
 
 let unlocked = JSON.parse(localStorage.getItem("mosquitoes")) || {};
 
@@ -129,7 +143,7 @@ function enterCode(){
 document.getElementById("gameArea").innerHTML = `
 <h2>Enter Mosquito Code</h2>
 
-<input id="codeInput" placeholder="4 digit code">
+<input id="codeInput" placeholder="Capture Code">
 
 <button onclick="submitCode()">Submit</button>
 `;
@@ -159,10 +173,35 @@ document.getElementById("gameArea").innerHTML =
 function startScanner(){
 
 document.getElementById("gameArea").innerHTML = `
-<h2>📷 QR Scanner</h2>
-<p>This device doesn't support camera scanning.</p>
-<p>Use manual codes instead:</p>
+<h2>📷 Scan Mosquito QR</h2>
+<div id="reader" style="width:300px;"></div>
 `;
+
+const scanner = new Html5QrcodeScanner(
+"reader",
+{ fps:10, qrbox:250 },
+false
+);
+
+scanner.render((decodedText)=>{
+
+scanner.clear();
+
+for(let id in mosquitos){
+
+if(mosquitos[id].code === decodedText){
+
+unlockMosquito(id);
+return;
+
+}
+
+}
+
+document.getElementById("gameArea").innerHTML =
+"<h2>Unknown Mosquito Code</h2>";
+
+});
 
 }
 
@@ -176,6 +215,14 @@ return;
 }
 
 unlocked[id] = true;
+
+localStorage.setItem("mosquitoes", JSON.stringify(unlocked));
+
+localStorage.setItem("mosquitoes", JSON.stringify(unlocked));
+
+if(m.secret){
+document.getElementById("secretDexButton").style.display = "block";
+}
 
 document.getElementById("gameArea").innerHTML = `
 <div class="discover">
@@ -200,31 +247,58 @@ document.getElementById("gameArea").innerHTML = `
 
 }
 
+function resetGame(){
+
+localStorage.removeItem("mosquitoes");
+
+unlocked = {};
+
+document.getElementById("gameArea").innerHTML =
+"<h2>Progress Reset</h2><p>Your Mosquitodex has been cleared.</p>";
+
+}
+
 function showDex(){
 
-let html = "<h2>🦟 Mosquitodex</h2>";
-html += "<div class='dexGrid'>";
+let visibleMosquitos = Object.entries(mosquitos)
+.filter(([id,m]) => !m.secret)
+.sort((a,b)=> Number(a[0]) - Number(b[0])); // fixes order
 
-for(let id in mosquitos){
+let total = visibleMosquitos.length;
+let found = visibleMosquitos.filter(([id]) => unlocked[id]).length;
 
-let m = mosquitos[id];
-let rarityClass = m.rarity.toLowerCase();
+let html = `
+<h2>📖 Mosquitodex</h2>
+
+<div class="progressBar">
+<div class="progressFill" style="width:${(found/total)*100}%"></div>
+</div>
+
+<p><b>Progress:</b> ${found} / ${total} Mosquitos Found</p>
+
+<div class="dexGrid">
+`;
+
+for(let [id,m] of visibleMosquitos){
 
 if(unlocked[id]){
 
+let rarityClass = m.rarity.toLowerCase();
+
 html += `
-<div class="dexCard ${rarityClass}">
-<b>${m.name}</b><br>
-<span>${m.rarity}</span>
+<div class="mosquitoCard ${rarityClass}">
+<h3>#${id} ${m.name}</h3>
+<p><b>${m.rarity}</b></p>
+<p>${m.desc}</p>
 </div>
 `;
 
 }else{
 
 html += `
-<div class="dexCard locked">
-<b>???</b><br>
-<span>Locked</span>
+<div class="mosquitoCard locked">
+<h3>#${id}</h3>
+<p>???</p>
 </div>
 `;
 
@@ -235,4 +309,54 @@ html += `
 html += "</div>";
 
 document.getElementById("gameArea").innerHTML = html;
+
+}
+
+let hasSecret = Object.entries(mosquitos).some(([id,m]) => m.secret && unlocked[id]);
+
+if(hasSecret){
+document.getElementById("secretDexButton").style.display = "block";
+}
+
+function openSecretDex(){
+
+let html = `
+<h2>🌟 Secret Mosquito Dex</h2>
+<div class="dexGrid">
+`;
+
+for(let id in mosquitos){
+
+let m = mosquitos[id];
+
+if(!m.secret) continue;
+
+if(unlocked[id]){
+
+let rarityClass = m.rarity.toLowerCase();
+
+html += `
+<div class="mosquitoCard ${rarityClass}">
+<h3>${m.name}</h3>
+<p><b>${m.rarity}</b></p>
+<p>${m.desc}</p>
+</div>
+`;
+
+}else{
+
+html += `
+<div class="mosquitoCard locked">
+<h3>???</h3>
+</div>
+`;
+
+}
+
+}
+
+html += "</div>";
+
+document.getElementById("gameArea").innerHTML = html;
+
 }

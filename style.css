@@ -93,12 +93,62 @@ box-shadow:0 0 12px rgba(0,0,0,0.5);
 .rare{ border:2px solid #3c8cff; }
 .epic{ border:2px solid #b84cff; }
 .legendary{ border:2px solid gold; }
+.beautiful{ border: 2px solid palevioletred;}
+.god{ border: 2px gold} 
 
 @keyframes pop{
 0%{transform:scale(0.8); opacity:0;}
 100%{transform:scale(1); opacity:1;}
 }
 
+.dexGrid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:12px;
+max-width:900px;
+margin:20px auto;
+}
+
 .mosquitoCard{
-animation:pop 0.3s ease-out;
+box-sizing:border-box;
+width:100%;
+padding:10px;
+border-radius:12px;
+background:#1f1f1f;
+color:white;
+text-align:center;
+font-size:14px;
+transition:transform .2s, box-shadow .2s;
+}
+
+.mosquitoCard:hover{
+transform:scale(1.05);
+box-shadow:0 0 12px rgba(255,255,255,0.25);
+}
+
+.mosquitoCard.locked{
+background:#444;
+opacity:0.7;
+}
+
+.mosquitoCard.common{border:2px solid #888;}
+.mosquitoCard.rare{border:2px solid #3aa3ff;}
+.mosquitoCard.epic{border:2px solid #b84dff;}
+.mosquitoCard.legendary{border:2px solid #ffd700;}
+.mosquitoCard.god{border:2px solid #ff2b2b;}
+
+.progressBar{
+width:90%;
+max-width:500px;
+height:16px;
+background:#333;
+border-radius:10px;
+margin:10px auto;
+overflow:hidden;
+}
+
+.progressFill{
+height:100%;
+background:linear-gradient(90deg,#4caf50,#8bc34a);
+transition:width .4s;
 }
